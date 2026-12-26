@@ -1,0 +1,43 @@
+.guru{background:#e4f3f3;font-size:16px}
+.guru :focus-visible{outline:3px solid var(--karang2);outline-offset:2px;box-shadow:none}
+.kepala{background:var(--laut);color:#fff;display:flex;gap:20px;align-items:center;padding:12px max(20px,calc((100% - 1140px)/2))}
+.kepala h1{font-size:28px;margin-inline-end:auto}.kepala a,.kepala button{color:#fff;background:none;border:0;padding:8px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#isi{max-width:1180px;margin:auto;padding:20px}
+@media(max-width:560px){.kepala{gap:14px}.kepala h1{font-size:21px}.kepala *{white-space:nowrap}}
+.masuk{max-width:400px;margin:40px auto}.masuk .b{width:100%;margin-top:14px}
+.b{border:0;border-radius:11px;min-height:44px;padding:6px 16px;font-weight:700;background:#cfe6e6;color:var(--dalam)}
+.b:hover{background:#bcdada}.b.utama{background:var(--karang2);color:#fff}.b.utama:hover{background:#a92a21}.b.bahaya{background:none;color:var(--karang2);text-decoration:underline;text-underline-offset:3px}
+.b:disabled{opacity:.5;cursor:default}
+nav.menu{display:flex;gap:4px;border-bottom:3px solid var(--dalam);margin-bottom:20px;overflow-x:auto}
+nav.menu button{border:0;background:none;padding:10px 18px;font-weight:700;border-radius:12px 12px 0 0;white-space:nowrap}
+nav.menu button[aria-current=page]{background:var(--dalam);color:#fff}
+.alat{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:16px}.alat label{flex:1 1 180px}.alat .b{min-height:50px}
+.guru input,.guru select,.guru textarea{font-size:16px}
+textarea{font:inherit;display:block;width:100%;border:2px solid #8fa9ad;border-radius:12px;padding:8px 12px;min-height:190px;resize:vertical;line-height:1.7}
+.bekas{overflow-x:auto;background:#fff;border-radius:16px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:start;padding:10px 14px;border-bottom:1px solid #d5e4e6;vertical-align:middle}
+th{font-size:15px;color:var(--redup);white-space:nowrap}td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:last-child td{border:0}tr.klik{cursor:pointer}tr.klik:hover{background:#eef8f8}
+td button.nama{border:0;background:none;padding:4px 0;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-align:start}
+.ringkas{display:flex;flex-wrap:wrap;gap:8px 36px;margin:0 0 16px}.ringkas div{font-weight:600;color:var(--redup)}.ringkas b{font:700 30px/1.2 var(--judul);color:var(--dalam);margin-inline-end:7px}
+.palang{height:12px;border-radius:6px;background:#dbe8ea;min-width:110px;overflow:hidden}.palang i{display:block;height:100%;background:var(--laut)}.palang.lemah i{background:var(--karang)}
+.ya{color:#0f6b40;font-weight:700}.tidak{color:var(--karang2);font-weight:700}
+.topik-senarai{display:grid;gap:12px}
+.topik-item{background:#fff;border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.topik-item>div:first-child{flex:1 1 280px;min-width:0}.topik-item h3{font-size:24px;overflow-wrap:anywhere}.topik-item p{margin:2px 0 0;color:var(--redup)}
+.topik-item.arkib{background:#cfdfe1}
+.tindakan{display:flex;gap:7px;flex-wrap:wrap}
+.guru dialog{border:0;border-radius:22px;padding:22px;width:min(880px,calc(100% - 24px));max-height:92vh;overflow:auto;color:var(--dalam);background:#fff}
+dialog::backdrop{background:rgb(7 54 63/.7)}
+dialog h2{font-size:28px;margin-bottom:12px}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+.guna{background:#e4f3f3;border-radius:14px;padding:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:end}.guna label{flex:1 1 170px}.guna .b{background:#fff;min-height:50px}
+.kaki{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.ralat{color:var(--karang2);font-weight:700;margin:10px 0 0}
+#makluman{position:fixed;inset-block-end:20px;left:50%;translate:-50% 0;background:var(--dalam);color:#fff;border-radius:12px;padding:12px 20px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;z-index:9}
+#makluman.on{opacity:1}
+.tetap{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}.tetap .kad{background:#fff}.tetap .b{margin-top:14px}.tetap label{margin-top:8px}
+.kotak-ya textarea{border-color:var(--hijau);border-top-width:10px}.kotak-tidak textarea{border-color:var(--karang);border-top-width:10px}
+td.lepas{color:#7a5200;font-weight:700}.analisis{display:grid;gap:28px}.analisis h2{font-size:24px}.analisis .nota{margin:0 0 10px}
+.guru dialog>.dua{margin-top:12px}.topik-item bdi{unicode-bidi:isolate}

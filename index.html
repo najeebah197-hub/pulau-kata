@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جزيرة الكلمات</title>
+<meta name="description" content="استكشف الجزيرة وابحث عن الإجابات الصحيحة">
+<meta name="theme-color" content="#0b6f86">
+<link rel="icon" href="gambar/ikon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="di-utama">
+<div id="alat">
+  <div id="bahasa" role="group" data-l="bahasa"></div>
+  <button id="bunyi" class="bulat" type="button" data-l="bunyi"></button>
+</div>
+
+<main id="utama">
+  <header class="tajuk"><h1 data-t="judul"></h1><p data-t="slogan"></p></header>
+  <div class="lebar">
+    <form id="borang" autocomplete="off">
+      <section class="kad">
+        <h2 data-t="penjelajah"></h2>
+        <div class="medan2">
+          <label><span data-t="nama"></span><input id="nama" maxlength="30" dir="auto" required></label>
+          <label id="medan-kelas"><span data-t="kelas"></span></label>
+        </div>
+        <fieldset><legend data-t="watak"></legend><div id="watak"></div></fieldset>
+      </section>
+      <section class="kad">
+        <h2 data-t="topik"></h2>
+        <div id="topik"></div>
+        <fieldset class="paparan"><legend data-t="paparan"></legend><div id="paparan"></div><p class="nota" data-t="notaDua"></p></fieldset>
+      </section>
+      <button class="butang besar" id="mula" data-t="mula"></button>
+    </form>
+    <section class="kad papan" id="papan-utama" aria-live="polite"></section>
+  </div>
+  <footer data-t="penyedia"></footer>
+</main>
+
+<main id="main" hidden>
+  <canvas id="dunia" aria-hidden="true"></canvas>
+  <div id="kad2d"></div>
+  <div class="atas">
+    <div class="hud">
+      <button id="keluar" class="bulat" type="button" data-l="keluar">✕</button>
+      <div class="angka"><small data-t="markah"></small><b id="markah">0</b></div>
+      <div class="angka"><small data-t="dijumpai"></small><b id="jumpa">0/0</b></div>
+      <div class="angka"><small data-t="masa"></small><b id="jam">0:00</b></div>
+    </div>
+    <p id="arahan" dir="auto"></p>
+  </div>
+  <ol id="saingan"></ol>
+  <button id="pelan" type="button" data-l="pelan"><canvas width="300" height="300"></canvas><span id="kawasan"></span></button>
+  <div id="seru" aria-live="polite"></div>
+  <div class="bawah">
+    <p id="turutan" aria-hidden="true"></p>
+    <button id="ambil" type="button" hidden><b dir="auto"></b><span data-t="ambil"></span></button>
+    <p id="petua"></p>
+  </div>
+  <div id="kayu" hidden><i></i></div>
+  <div id="kira" hidden></div>
+</main>
+
+<main id="tamat" hidden></main>
+<dialog id="dialog"></dialog>
+
+<script src="js/config.js"></script>
+<script src="js/topik-asas.js"></script>
+<script src="js/teras.js"></script>
+<script src="js/bahasa.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
