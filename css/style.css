@@ -40,7 +40,7 @@ input,select{display:block;width:100%;min-height:52px;border:2px solid #8fa9ad;b
 input:focus,select:focus{outline:3px solid var(--firus);outline-offset:0;border-color:var(--firus)}
 fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}legend{padding:0;font-weight:500;margin-bottom:6px}
 #watak{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
-#watak label{position:relative;aspect-ratio:.6;border-radius:16px;background:#d9f1ee;overflow:hidden;cursor:pointer}
+#watak label{position:relative;aspect-ratio:.72;border-radius:16px;background:#d9f1ee;overflow:hidden;cursor:pointer}
 #watak img{width:100%;height:100%;object-fit:contain;padding:4px;display:block}
 #watak input,.pilih input{position:absolute;opacity:0;inset:0;width:100%;height:100%;min-height:0;margin:0;cursor:pointer;z-index:1}
 #watak label:has(:checked){background:var(--kuning);box-shadow:0 0 0 4px var(--dalam)}
@@ -131,7 +131,7 @@ dialog h2{font-size:27px;margin-bottom:8px}.susun{display:grid;gap:14px;margin-t
 
 @media(max-width:820px){#utama>.lebar,#tamat>.lebar{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){
-  #watak{grid-template-columns:repeat(4,minmax(0,1fr))}#watak label{aspect-ratio:.8}
+  #watak{grid-template-columns:repeat(4,minmax(0,1fr))}#watak label{aspect-ratio:.86}
   .hasil>img{height:180px}.hasil{gap:0 10px}
   .hud{gap:6px}.angka b{font-size:20px}#arahan{font-size:17px;padding:4px 14px}
   #pelan{width:112px;inset-block-start:calc(142px + env(safe-area-inset-top))}#kawasan{font-size:14px;padding:1px 10px}

@@ -189,25 +189,56 @@ function lukisPelan(px) {
 
 /* ---------- Watak ---------- */
 export const WATAK = [[0, 0x1f8fc4, 0xffc535], [1, 0xf0679a, 0xffffff], [0, 0x2f9e58, 0xf58a2c], [1, 0x18a8a0, 0xffe2a0], [0, 0xf0503f, 0x43302a], [1, 0x8b55c4, 0xf3c6ff], [0, 0x5a4fcf, 0x7fe0d4], [1, 0xf58a2c, 0x2b5f8f]];
+const IRIS = ['#2b7fc4', '#c2477f', '#2f8f58', '#138c86', '#b5532c', '#7a48b8', '#4a45b8', '#c46a1c'], wajah = {};
+// Muka dilukis pada kanvas, kemudian dilekapkan pada permukaan kepala. Dua versi: mata terbuka dan mata berkelip.
+function teksturMuka(i, g, tutup) {
+  return wajah[i + (tutup ? 't' : 'b')] ||= (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'), E = (a, b, p, q, w, r = 0) => { x.fillStyle = w; x.beginPath(); x.ellipse(a, b, p, q, r, 0, TAU); x.fill(); };
+    const garis = (w, t, f) => { x.strokeStyle = w; x.lineWidth = t; x.lineCap = 'round'; x.beginPath(); f(); x.stroke(); };
+    for (const s of [-1, 1]) {
+      const X = 0, Y = 0; x.setTransform(1.32, 0, 0, 1.32, 256 + s * 120, 240);
+      E(X + s * 44, Y + 88, 34, 17, 'rgba(255,112,112,.5)');
+      garis('#4a2a22', 10, () => { x.moveTo(X - s * 32, Y - 100); x.quadraticCurveTo(X + s * 8, Y - 122, X + s * 44, Y - 98); });
+      if (tutup) { garis('#2a1a18', 14, () => { x.moveTo(X - 50, Y + 14); x.quadraticCurveTo(X, Y + 52, X + 50, Y + 14); }); continue; }
+      E(X, Y, 57, 77, '#ffffff'); x.save(); x.beginPath(); x.ellipse(X, Y, 57, 77, 0, 0, TAU); x.clip();
+      E(X - s * 5, Y + 6, 49, 69, '#2a1a18'); const l = x.createLinearGradient(0, Y - 50, 0, Y + 72); l.addColorStop(0, '#2a1a18'); l.addColorStop(.5, IRIS[i]); l.addColorStop(1, '#ffffff'); E(X - s * 5, Y + 8, 42, 61, l); E(X - s * 5, Y + 2, 21, 31, '#1d1212'); x.restore();
+      E(X + 15, Y - 30, 19, 24, '#ffffff'); E(X - 20, Y + 34, 10, 13, '#ffffff');
+      garis('#2a1a18', 15, () => { x.moveTo(X - s * 55, Y - 40); x.quadraticCurveTo(X, Y - 104, X + s * 60, Y - 34); if (g) x.lineTo(X + s * 76, Y - 48); });
+    }
+    x.setTransform(1, 0, 0, 1, 0, 14); x.fillStyle = '#b8453f'; x.beginPath(); x.moveTo(228, 332); x.quadraticCurveTo(256, 342, 284, 332); x.quadraticCurveTo(280, 374, 256, 374); x.quadraticCurveTo(232, 374, 228, 332); x.fill(); E(256, 364, 13, 8, '#ff9a92');
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
+  })();
+}
+// Watak chibi: kepala hampir separuh daripada tinggi badan
 function binaWatak(i, lutsinar) {
-  const [g, baju, dua] = WATAK[i] || WATAK[0], kump = new T.Group(), kulit = 0xf2bf94, mat = new T.MeshLambertMaterial({ vertexColors: true, transparent: !!lutsinar, opacity: lutsinar || 1 });
-  const bahagian = (f, x = 0, y = 0) => { const p = pengumpul(); f(p.add); const m = new T.Mesh(p.geo(), mat); m.position.set(x, y, 0); kump.add(m); return m; };
+  const [g, baju, dua] = WATAK[i] || WATAK[0], kump = new T.Group(), kulit = 0xffd3ad, rambut = 0x3a231d, gelap = new T.Color(baju).multiplyScalar(.75), mat = new T.MeshLambertMaterial({ vertexColors: true, transparent: !!lutsinar, opacity: lutsinar || 1 });
+  const bahagian = (f, x = 0, y = 0, induk = kump) => { const p = pengumpul(); f(p.add); const m = new T.Mesh(p.geo(), mat); m.position.set(x, y, 0); induk.add(m); return m; };
   const badan = bahagian(a => {
-    a(sil(.62, 16), baju, 0, .55, 0, { sx: g ? .56 : .5, sz: .42, sy: .95 }); // baju
-    if (!g) a(sil(1, 16), dua, 0, .72, 0, { sx: .51, sz: .44, sy: .28 }); // sampin
-    a(bola(20), kulit, 0, 1.95, 0, { sx: .54, sz: .5, sy: .52 });
-    for (const s of [-1, 1]) { a(bola(10), 0x2a1a18, s * .2, 1.97, .455, { sx: .07, sz: .04, sy: .1 }); a(bola(6), 0xffffff, s * .2 + .025, 2.01, .49, { s: .026 }); a(bola(8), 0xf58f80, s * .32, 1.82, .41, { sx: .08, sz: .03, sy: .05 }); }
-    a(gelung(.18), 0x9c3d33, 0, 1.79, .455, { sx: .08, sy: .035, sz: .05 });
-    if (g) { a(bola(20), dua, 0, 2.03, -.1, { sx: .63, sz: .55, sy: .6 }); a(kon(20), dua, 0, 1.16, -.02, { sx: .68, sz: .56, sy: .85 }); a(bola(8), W.emas, 0, 1.45, .4, { s: .07 }); }
-    else { a(bola(16), 0x2a1a18, 0, 2.06, -.07, { sx: .55, sz: .5, sy: .47 }); a(sil(.92, 18), 0x20242e, 0, 2.27, -.04, { sx: .5, sz: .45, sy: .4 }); a(sil(1, 18), dua, 0, 2.25, -.04, { sx: .515, sz: .465, sy: .09 }); a(kotak(), W.emas, 0, .95, .43, { sx: .05, sz: .05, sy: .4 }); }
-    a(kotak(), W.kayu, 0, .85, -.52, { sx: .55, sz: .26, sy: .6 }); a(kotak(), W.kuning, 0, 1.2, -.66, { sx: .58, sz: .08, sy: .26 }); // beg
+    a(sil(.6, 20), baju, 0, .26, 0, { sx: g ? .54 : .47, sz: g ? .46 : .4, sy: .74 }); a(gelung(.08), dua, 0, .3, 0, { rx: Math.PI / 2, sx: g ? .53 : .46, sy: g ? .45 : .39, s: 1 });
+    if (!g) { a(sil(.93, 20), dua, 0, .42, 0, { sx: .46, sz: .39, sy: .2 }); a(bola(8), W.emas, 0, .74, .315, { s: .045 }); }
+    a(bola(12), W.kayu, 0, .66, -.42, { sx: .34, sz: .2, sy: .32 }); a(bola(12), W.kuning, 0, .8, -.48, { sx: .33, sz: .17, sy: .18 }); a(bola(8), W.merah, 0, .68, -.65, { s: .05 }); // beg
   });
-  const lengan = s => bahagian(a => { a(sil(1.25, 10), baju, 0, -.62, 0, { sx: .14, sz: .15, sy: .66, rz: 0 }); a(bola(8), kulit, 0, -.68, 0, { s: .13 }); }, s * .47, 1.42);
-  const kaki = s => bahagian(a => { a(sil(1.1, 10), g ? new T.Color(baju).multiplyScalar(.8) : new T.Color(baju).multiplyScalar(.75), 0, -.58, 0, { sx: .19, sz: .19, sy: .6 }); a(bola(10), 0x3a2b2b, 0, -.56, .07, { sx: .19, sz: .28, sy: .13 }); }, s * .23, .68);
-  const l = [lengan(-1), lengan(1)], k = [kaki(-1), kaki(1)]; l[0].rotation.z = -.22; l[1].rotation.z = .22;
+  const kepala = bahagian(a => {
+    a(bola(48), kulit, 0, 0, 0, { sx: .82, sz: .78, sy: .76 });
+    if (g) {
+      a(bola(48), dua, 0, .05, -.17, { sx: .93, sz: .86, sy: .87 }); a(kon(24), dua, 0, -1, -.03, { sx: .74, sz: .62, sy: .8 });
+      a(bola(8), W.emas, .2, -.68, .5, { s: .07 }); for (let q = 0; q < 5; q++) a(bola(8), new T.Color(baju), .62 + cos(q / 5 * TAU) * .1, .48 + sin(q / 5 * TAU) * .1, .33, { s: .075 }); a(bola(8), W.kuning, .63, .48, .4, { s: .06 }); // bunga
+    } else {
+      a(bola(24), rambut, 0, .07, -.17, { sx: .87, sz: .8, sy: .8 }); for (const s of [-1, 1]) a(bola(12), kulit, s * .82, -.1, .02, { sx: .1, sz: .13, sy: .17 });
+      for (const [u, v, r] of [[-.5, .37, .5], [-.25, .45, .3], [.02, .46, -.2], [.28, .44, -.35], [.52, .36, -.5]]) a(bola(10), rambut, u, v, .56 - abs(u) * .3, { sx: .19, sy: .17, sz: .13, rz: r });
+      a(sil(.93, 28), 0x20242e, 0, .5, -.06, { sx: .72, sz: .66, sy: .42 }); a(sil(1, 28), dua, 0, .49, -.06, { sx: .735, sz: .675, sy: .11 });
+    }
+  }, 0, 1.6);
+  const gm = G('muka', () => new T.SphereGeometry(1, 24, 20, Math.PI / 2 - .82, 1.64, .86, 1.5)), muka = [0, 1].map(t => { const m = new T.Mesh(gm, new T.MeshBasicMaterial({ map: teksturMuka(i, g, t), transparent: true, opacity: lutsinar || 1, depthWrite: false })); m.scale.set(.83, .77, .79); m.visible = !t; kepala.add(m); return m; });
+  const lengan = s => bahagian(a => { a(sil(1.4, 12), baju, 0, -.36, 0, { sx: .115, sz: .12, sy: .4 }); a(bola(10), baju, 0, .03, 0, { s: .15 }); a(bola(10), kulit, 0, -.4, 0, { s: .13 }); }, s * .34, .88);
+  const kaki = s => bahagian(a => { a(sil(1, 12), gelap, 0, -.24, 0, { sx: .17, sz: .17, sy: .28 }); a(bola(12), 0x4a3030, 0, -.24, .06, { sx: .19, sz: .26, sy: .13 }); }, s * .2, .36);
+  const l = [lengan(-1), lengan(1)], k = [kaki(-1), kaki(1)]; l[0].rotation.z = -.5; l[1].rotation.z = .5;
   const bayang = new T.Mesh(new T.CircleGeometry(.75, 20).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0x1c3a30, transparent: true, opacity: lutsinar ? .12 : .28, depthWrite: false })); bayang.position.y = .06; kump.add(bayang);
-  let fasa = 0;
-  return { kump, badan, langkah(dt, laju) { fasa += dt * laju * 1.15; const m = min(1, laju / 6), s = sin(fasa) * .95 * m; k[0].rotation.x = s; k[1].rotation.x = -s; l[0].rotation.x = -s; l[1].rotation.x = s; badan.position.y = abs(cos(fasa)) * .09 * m; badan.rotation.x = m * .1; }, buang() { kump.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); } };
+  let fasa = 0, kelip = 1 + random() * 3;
+  return { kump, badan, langkah(dt, laju) {
+    fasa += dt * laju * 1.3; const m = min(1, laju / 6), s = sin(fasa) * 1.05 * m, y = abs(cos(fasa)) * .13 * m; k[0].rotation.x = s; k[1].rotation.x = -s; l[0].rotation.x = -s; l[1].rotation.x = s; badan.position.y = y; badan.rotation.x = m * .1;
+    kepala.position.y = 1.6 + y * 1.25 + (1 - m) * sin(performance.now() * .003) * .02; kepala.rotation.z = sin(fasa) * .06 * m; kelip -= dt; if (kelip < 0) kelip = 2 + random() * 3; muka[1].visible = kelip < .13; muka[0].visible = !muka[1].visible;
+  }, buang() { kump.traverse(o => { if (o.geometry !== gm) o.geometry?.dispose(); o.material?.dispose(); }); } };
 }
 
 /* ---------- Label ---------- */
@@ -354,7 +385,7 @@ export function binaDunia(kanvas) {
       const bk = p.a; setM(iT, i, p.x - sin(bk) * .5, .7 + y, p.z - cos(bk) * .5, bk, 1, p.tahap === 1 ? -p.buka * 1.9 : 0);
       const pl = p.tahap ? max(0, 1 - p.buka) : 1; setM(iP, i, p.x, 2.05 + sin(t * 2.4 + i) * .16 + (p.tahap === 1 ? p.buka * 4 : 0), p.z, t * 1.6 + i, max(.001, pl)); setM(iC, i, p.x, .07, p.z, 0, p.tahap ? .001 : p === D.dekat ? 1.25 + sin(t * 7) * .1 : 1); iC.setColorAt(i, w.set(p === D.dekat ? 0xff5a4e : p.baca ? 0xffffff : 0xffc535));
       if (d < 15 && !p.tahap) { if (!p.l) { p.l = label(p.t, D.fon, { tinggi: 1.35 }); S.add(p.l); } if (!p.nampak) { p.nampak = p.baca = true; iP.setColorAt(i, w.set(0xffffff)); warna = true; } }
-      if (p.l) { const h = d < 16 && !p.tahap; p.k = (p.k || 0) + ((h ? 1 : 0) - (p.k || 0)) * min(1, dt * 10); p.l.visible = p.k > .03; const z = p.k * (p === D.dekat ? 1.25 : 1); p.l.scale.set(p.l.userData.w * z, p.l.userData.h * z, 1); p.l.position.set(p.x, 3.15, p.z); p.l.renderOrder = 30 - d; }
+      if (p.l) { const h = d < 16 && !p.tahap; p.k = (p.k || 0) + ((h ? 1 : 0) - (p.k || 0)) * min(1, dt * 10); p.l.visible = p.k > .03 && hypot(K.position.x - p.x, K.position.z - p.z) > 5; const z = p.k * (p === D.dekat ? 1.25 : 1); p.l.scale.set(p.l.userData.w * z, p.l.userData.h * z, 1); p.l.position.set(p.x, 3.15, p.z); p.l.renderOrder = 30 - d; }
     });
     if (warna) iP.instanceColor.needsUpdate = true; iB.instanceMatrix.needsUpdate = iT.instanceMatrix.needsUpdate = iP.instanceMatrix.needsUpdate = iC.instanceMatrix.needsUpdate = iC.instanceColor.needsUpdate = true;
     for (const l of D.lawan) {
@@ -388,5 +419,5 @@ export function binaDunia(kanvas) {
   };
 }
 export function potret(i, px = 320) {
-  const R = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); R.setSize(px, px); const S = new T.Scene(), K = new T.PerspectiveCamera(24, 1, .1, 50), v = binaWatak(i); v.kump.children.at(-1).visible = false; v.kump.rotation.y = .35; S.add(v.kump, new T.HemisphereLight(0xffffff, 0xe0c090, 2)); const l = new T.DirectionalLight(0xfff0d0, 2.4); l.position.set(3, 5, 5); S.add(l); K.position.set(0, 1.8, 7.4); K.lookAt(0, 1.36, 0); R.render(S, K); return R.domElement.toDataURL('image/png');
+  const R = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); R.setSize(px, px); const S = new T.Scene(), K = new T.PerspectiveCamera(24, 1, .1, 50), v = binaWatak(i); v.kump.children.at(-1).visible = false; v.kump.rotation.y = .22; S.add(v.kump, new T.HemisphereLight(0xffffff, 0xe0c090, 2)); const l = new T.DirectionalLight(0xfff0d0, 2.4); l.position.set(3, 5, 5); S.add(l); K.position.set(0, 1.6, 7.4); K.lookAt(0, 1.3, 0); R.render(S, K); return R.domElement.toDataURL('image/png');
 }
