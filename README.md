@@ -28,7 +28,7 @@ Kandungan asal: أ. أفيزة @ نجيبة
 | Bloom, jalur cahaya suria, ACES, gred warna | | ya | ya |
 | SSAO, bayang sentuhan, pantulan satah pada laut, pantulan ruang skrin (SSR), cahaya volumetrik | | | ya |
 
-Mutu Auto bermula mengikut peranti dan turun satu aras jika permainan perlahan.
+Mutu Auto memilih Tinggi hanya untuk kad grafik khas, dan Sedang untuk peranti lain. Jika permainan perlahan, mutu dan resolusi diturunkan sendiri. Sedang menggunakan bayang 4 sampel, pelicin tepi gaya FXAA dan cahaya langit yang dipermudah.
 
 ### Membina semula aset
 

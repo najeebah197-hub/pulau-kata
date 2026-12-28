@@ -27,14 +27,14 @@
 // Mutu grafik: 'auto' atau 0 Ringan, 1 Sedang, 2 Tinggi. Mod auto mengingati aras yang mampu dijalankan oleh peranti.
   let grafik = String(baca('grafik', 'auto')), arasSedia = -1;
   const pilihAras = () => {
-    if (grafik !== 'auto') return +grafik; const lepas = baca('aras-auto', null); if (lepas !== null) return +lepas;
+    if (grafik !== 'auto') return +grafik; const lepas = baca('aras-auto2', null); if (lepas !== null) return +lepas;
     const gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return 0; const x = gl.getExtension('WEBGL_debug_renderer_info'), kad = x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : ''; gl.getExtension('WEBGL_lose_context')?.loseContext();
-    if (/swiftshader|llvmpipe|basic render|software/i.test(kad) || (navigator.deviceMemory || 4) <= 2 || (navigator.hardwareConcurrency || 4) <= 2) return 0; return matchMedia('(pointer:coarse)').matches ? 1 : 2;
+    if (/swiftshader|llvmpipe|basic render|software/i.test(kad) || (navigator.deviceMemory || 4) <= 2 || (navigator.hardwareConcurrency || 4) <= 2) return 0; return /nvidia|geforce|rtx|radeon (rx|pro)|apple m\d|arc\W+(\(tm\) )?[ab]\d/i.test(kad) ? 2 : 1; // Tinggi hanya untuk kad grafik khas
   };
   function lupuskan() { if (!dunia) return; dunia.buang(); PK.dunia = dunia = null; const l = $('#dunia'); l.replaceWith(l.cloneNode()); }
   const sedia3D = () => {
     if (paparan !== '3') return Promise.resolve(); const a = pilihAras(); if (dunia && a !== arasSedia) { lupuskan(); muat3D = null; } arasSedia = a;
-    return muat3D ||= import('./dunia.js').then(async m => { modul = m; PK.dunia = dunia = await m.binaDunia($('#dunia'), a); dunia.saatTurun(b => { if (grafik === 'auto') simpan('aras-auto', b); }); }).catch(e => { console.warn(e); dunia = null; paparan = '2'; });
+    return muat3D ||= import('./dunia.js').then(async m => { modul = m; PK.dunia = dunia = await m.binaDunia($('#dunia'), a); dunia.saatTurun(b => { if (grafik === 'auto') simpan('aras-auto2', b); }); }).catch(e => { console.warn(e); dunia = null; paparan = '2'; });
   };
   let topik = [], kelas = [], pilih = null, dipilih = false, tab = 'pelajar';
   const papan = {}, rakaman = {}, tertunda = new Set();
@@ -95,7 +95,7 @@
   function segarBahasa() {
     $('#bahasa').replaceChildren(...Object.entries(BAHASA).map(([k, b]) => h('button', { type: 'button', textContent: b.pendek, lang: k, 'aria-label': b.nama, 'aria-pressed': String(k === BH.kini), onclick: () => { BH.tukar(k); segarBahasa(); } })));
     $('#paparan').replaceChildren(...[['3', BH.t.tiga], ['2', BH.t.dua]].map(([k, t]) => h('button', { type: 'button', textContent: t, 'aria-pressed': String(k === paparan), onclick: () => { simpan('paparan', paparan = k); if (k === '3' && !dunia) muat3D = null; segarBahasa(); } })));
-    $('#medan-grafik').hidden = paparan !== '3'; $('#grafik').replaceChildren(...['auto', '0', '1', '2'].map(k => h('button', { type: 'button', textContent: k === 'auto' ? BH.t.auto : BH.t.aras[k], 'aria-pressed': String(k === grafik), onclick: () => { simpan('grafik', grafik = k); if (k === 'auto') simpan('aras-auto', null); segarBahasa(); } })));
+    $('#medan-grafik').hidden = paparan !== '3'; $('#grafik').replaceChildren(...['auto', '0', '1', '2'].map(k => h('button', { type: 'button', textContent: k === 'auto' ? BH.t.auto : BH.t.aras[k], 'aria-pressed': String(k === grafik), onclick: () => { simpan('grafik', grafik = k); if (k === 'auto') simpan('aras-auto2', null); segarBahasa(); } })));
     if (topik.length) { medanKelas(); senaraiTopik(); lukisPapan($('#papan-utama'), pilih.id); }
   }
   const pemain = baca('pemain', {}); $('#nama').value = pemain.nama || '';
