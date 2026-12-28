@@ -37,6 +37,10 @@ Dalam `js/config.js`, tampal URL itu di antara tanda petikan `GAS_URL: ''`.
 
 Betul +100, bonus +20 bagi setiap jawapan betul berturut-turut (paling tinggi +100). Salah −50. Jika semua jawapan dijumpai, setiap saat yang berbaki memberi +2.
 
+## Mutu grafik
+
+Di halaman utama, pelajar boleh memilih Auto, Ringan, Sedang atau Tinggi. Auto sesuai untuk kebanyakan peranti. Untuk telefon lama atau talian perlahan, pilih Ringan atau kad 2D. Sedang dan Tinggi memuat turun kira-kira 2 MB pada kali pertama.
+
 ## Lain-lain
 
 - Terlupa kata laluan: jalankan fungsi `resetKataLaluan` dan lihat log.

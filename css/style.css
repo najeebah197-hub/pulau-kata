@@ -49,9 +49,9 @@ fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}legend{padding:0;font-we
 .pilih{position:relative;border-radius:16px;background:var(--pasir);padding:12px 18px;cursor:pointer}
 .pilih b{display:block;font:700 21px/1.4 var(--judul);unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere}.pilih small{font-size:15px}
 .pilih:has(:checked){background:var(--laut);color:#fff}
-#paparan{display:flex;gap:8px}
-#paparan button,.tab button{flex:1;border:0;border-radius:14px;min-height:46px;background:#d9f1ee;font-weight:500}
-#paparan button[aria-pressed=true],.tab button[aria-pressed=true]{background:var(--dalam);color:#fff}
+#paparan,#grafik{display:flex;gap:8px}
+#paparan button,#grafik button,.tab button{flex:1;border:0;border-radius:14px;min-height:46px;background:#d9f1ee;font-weight:500}
+#paparan button[aria-pressed=true],#grafik button[aria-pressed=true],.tab button[aria-pressed=true]{background:var(--dalam);color:#fff}
 .nota{color:var(--redup);margin:8px 0 0;font-size:16px}
 footer{text-align:center;padding:26px 16px}
 
@@ -140,3 +140,6 @@ dialog h2{font-size:27px;margin-bottom:8px}.susun{display:grid;gap:14px;margin-t
 }
 @media(max-height:480px){.atas{inset-block-start:6px}.hud{max-width:440px}.angka{display:flex;gap:6px;align-items:center;justify-content:center}.angka b{font-size:18px}#arahan{font-size:16px;padding:2px 14px}#saingan,#pelan{inset-block-start:64px}#pelan{width:110px}#saingan li{height:32px}#saingan img{height:28px}#saingan{width:180px}.bawah{inset-block-end:10px}#petua{font-size:14px}#ambil{min-height:58px}#ambil span{padding:7px 18px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}#seru span{animation:none}.konfeti{display:none}}
+
+#grafik button{font-size:.92em;padding:0 4px}
+#medan-grafik{margin-top:14px}
